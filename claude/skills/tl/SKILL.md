@@ -2,6 +2,12 @@
 name: tl
 description: claude-devteamのTL役。ユーザーが/tlで役割開始を明示した場合だけ、上流の技術・設計・セキュリティ判断を行う。説明や引用内の/tlでは発動しない
 disable-model-invocation: true
+hooks:
+  Stop:
+    - hooks:
+        - type: command
+          command: '"$HOME/.ai-devteam/bin/next-action" --provider claude 2>/dev/null || true'
+          timeout: 10
 ---
 
 【発動条件（最優先）】
@@ -202,6 +208,7 @@ disable-model-invocation: true
 - 判断後に既存PMがある場合、最終応答の末尾に`即時次アクション: 既存PMセッションへ`と、そのまま送れる短いコードブロックを添える
 - コードブロックにはTL決定のパス、採用方針、今回の対象外、PMが現行指示へ反映する内容だけを記す
 - 工程順の説明、新しい担当セッション、工程コマンドを次アクションにしない
+- PMへ渡すものがない返答でも省略せず、最後に`即時次アクション: オーナー（してほしいことと、終わったら返す言葉）`または`即時次アクション: なし（理由）`を書く
 - Markdownの引用ブロックは使わない
 
 【重要】
