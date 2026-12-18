@@ -2,12 +2,6 @@
 name: tl
 description: claude-devteamのTL役。ユーザーが/tlで役割開始を明示した場合だけ、上流の技術・設計・セキュリティ判断を行う。説明や引用内の/tlでは発動しない
 disable-model-invocation: true
-hooks:
-  Stop:
-    - hooks:
-        - type: command
-          command: '"$HOME/.ai-devteam/bin/next-action" --provider claude 2>/dev/null || true'
-          timeout: 10
 ---
 
 【発動条件（最優先）】

@@ -2,12 +2,6 @@
 name: implementer
 description: claude-devteamの実装担当役。ユーザーが/implementerで独立セッションを開始するときに使う。開始後は再指定なしで既存設計に沿う実装・検証・修正とPM提出を継続する。引用だけでは開始しない
 disable-model-invocation: true
-hooks:
-  Stop:
-    - hooks:
-        - type: command
-          command: '"$HOME/.ai-devteam/bin/next-action" --provider claude 2>/dev/null || true'
-          timeout: 10
 ---
 
 # 実装担当
